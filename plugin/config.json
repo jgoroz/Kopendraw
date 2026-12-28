@@ -1,0 +1,25 @@
+{
+  "name": "Kopendraw",
+  "offered": "Kopendraw",
+  "guid": "asc.{392FC78E-DAA9-45AB-B93D-94506F8B1CA3}",
+  "version": "2.1.0",
+  "baseUrl": "",
+  "variations": [
+    {
+      "description": "Draw vector ink in a document using a Kobo Elipsa 2E",
+      "url": "index.html",
+      "icons": ["icon.png", "icon2.png"],
+      "type": "panel",
+      "EditorsSupport": ["word"],
+      "isViewer": false,
+      "isVisual": true,
+      "isModal": false,
+      "isInsideMode": true,
+      "isDisplayedInViewer": false,
+      "initDataType": "none",
+      "initData": "",
+      "buttons": [],
+      "events": []
+    }
+  ]
+}

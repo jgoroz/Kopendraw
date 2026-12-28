@@ -1,0 +1,35 @@
+name: Bug report
+description: Report a reproducible problem using synthetic data.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Read [SECURITY.md](https://github.com/jgoroz/Kopendraw/blob/main/SECURITY.md) for sensitive reports. Do not attach raw logs, documents, screenshots with identifying details, keys or serial numbers.
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Kopendraw version, reader model and firmware, Linux distribution and editor version.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include the result of Test wave and line if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and actual results
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: I removed personal information and credentials.
+          required: true

@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Kopendraw</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        height: 100%;
+        overflow: hidden;
+      }
+      body {
+        height: 100%;
+        overflow: auto;
+        margin: 0;
+        padding: 0 10px 24px;
+        color: #203749;
+        background: #f6f8fa;
+        font:
+          12px/1.36 system-ui,
+          sans-serif;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      header,
+      .fila,
+      .titulo {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 5px;
+        flex-wrap: wrap;
+      }
+      header {
+        margin-bottom: 6px;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: -0.3px;
+      }
+      small {
+        font-size: 11px;
+        letter-spacing: 0.3px;
+        color: #06705f;
+      }
+      button,
+      input,
+      textarea {
+        border: 1px solid #c8d3db;
+        background: #fff;
+        color: #152f41;
+        border-radius: 6px;
+        min-width: 0;
+        padding: 7px 4px;
+        font: inherit;
+      }
+      button,
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+        line-height: 1.28;
+        overflow-wrap: anywhere;
+      }
+      button:hover {
+        background: #e2eeef;
+      }
+      button:disabled {
+        opacity: 0.52;
+        cursor: default;
+      }
+      .primary {
+        background: #006b5d;
+        color: white;
+        border-color: #006b5d;
+      }
+      .primary:hover {
+        background: #034c43;
+      }
+      button[aria-pressed="true"] {
+        color: #005747;
+        background: #d9f3ea;
+        border-color: #00705c;
+        box-shadow: inset 0 0 0 1px #00705c;
+      }
+      :focus-visible {
+        outline: 2px solid #1268b3;
+        outline-offset: 1px;
+      }
+      .fila button {
+        flex: 1 1 54px;
+      }
+      .fila + .fila {
+        margin-top: 5px;
+      }
+      p {
+        margin: 5px 0;
+        color: #41596b;
+        overflow-wrap: anywhere;
+      }
+      #estado {
+        font-weight: 600;
+        color: #005947;
+        min-height: 17px;
+        margin: 6px 0;
+        overflow-wrap: anywhere;
+      }
+      #estado.error,
+      .error {
+        color: #a6361e;
+      }
+      #enlace.ok {
+        color: #006b5d;
+      }
+      .top {
+        position: sticky;
+        top: 0;
+        background: #f6f8fa;
+        z-index: 2;
+        padding: 8px 0 6px;
+        border-bottom: 1px solid #d5dfe5;
+      }
+      #conectar {
+        font-size: 13px;
+      }
+      #pin {
+        width: 82px;
+        font-family: monospace;
+        font-size: 13px;
+      }
+      #compacto {
+        font-size: 11px;
+        padding: 5px 8px;
+      }
+      #seguir {
+        flex: 2 1 104px;
+      }
+      .titulo {
+        font-weight: 650;
+        margin: 9px 0 4px;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        max-width: clamp(115px, calc(70vh - 350px), 244px);
+        aspect-ratio: 3/4;
+        border: 1px solid #ccd6dd;
+        background: white;
+        touch-action: none;
+        cursor: crosshair;
+        margin: 9px auto;
+        height: auto;
+      }
+      details {
+        border-top: 1px solid #d5dfe5;
+        margin-top: 8px;
+      }
+      summary {
+        padding: 10px 0 6px;
+      }
+      textarea {
+        width: 100%;
+        padding: 7px;
+        resize: vertical;
+      }
+      #colores button {
+        flex: 1 1 43px;
+      }
+      #colores button:before {
+        display: block;
+        content: "";
+        height: 4px;
+        width: 75%;
+        background: var(--muestra);
+        border-radius: 3px;
+        margin: 0 auto 4px;
+      }
+      #marcador[aria-pressed="true"] {
+        border-color: #907407;
+        background: #fff0aa;
+        box-shadow: none;
+        color: #514000;
+      }
+      #suave {
+        width: 100%;
+        padding: 2px;
+        accent-color: #006b5d;
+      }
+      #accion {
+        user-select: text;
+      }
+      #demo {
+        width: 100%;
+        margin-top: 12px;
+        font-size: 11px;
+      }
+      #resultado {
+        margin: 6px 0;
+      }
+      #avisoBorrador {
+        border-left: 3px solid #d3a335;
+        padding-left: 7px;
+      }
+      @media (max-height: 460px) {
+        .top {
+          position: static;
+        }
+      }
+    </style>
+    <script src="../v1/plugins.js"></script>
+  </head>
+  <body>
+    <div class="top">
+      <header>
+        <span>Kopendraw <small>2.1</small></span
+        ><button id="compacto" aria-pressed="false">Compact</button>
+      </header>
+      <div class="fila">
+        <input
+          id="pin"
+          maxlength="8"
+          aria-label="Code"
+          inputmode="numeric"
+          placeholder="Code"
+          autocomplete="off"
+        /><button class="primary" id="conectar">Connect</button>
+      </div>
+      <p id="enlace" role="status">Enter the code from the terminal.</p>
+      <div class="fila">
+        <button id="quitar" disabled>Undo</button
+        ><button id="seguir" disabled>Finish and continue</button>
+      </div>
+      <div id="estado" role="status" aria-live="polite">Loading ONLYOFFICE…</div>
+    </div>
+    <p id="memoria" role="alert" class="error" hidden></p>
+    <div id="avisoBorrador" hidden>
+      <p id="fecha"></p>
+      <div class="fila">
+        <button id="recuperar">Recover a copy</button><button id="descartar">Discard</button>
+      </div>
+    </div>
+    <div class="titulo">Drawing area</div>
+    <input type="hidden" id="modo" value="auto" />
+    <div class="fila" role="group" aria-label="Drawing area">
+      <button id="modo0" aria-pressed="true">Auto crop</button
+      ><button id="modo1" aria-pressed="false">Full page</button>
+    </div>
+    <p id="info">Fit the frame to the ink in the selected paragraph.</p>
+    <canvas id="papel" width="600" height="800" aria-label="Drawing preview and mouse input"></canvas>
+    <div class="titulo">Next stroke</div>
+    <input type="hidden" id="color" value="16,68,122" />
+    <div class="fila" id="colores" role="group" aria-label="Color">
+      <button id="color0" style="--muestra: #10447a" aria-pressed="true">Blue</button>
+      <button id="color1" style="--muestra: #101820" aria-pressed="false">Black</button>
+      <button id="color2" style="--muestra: #c32d2b" aria-pressed="false">Red</button>
+      <button id="color3" style="--muestra: #006f55" aria-pressed="false">Green</button>
+    </div>
+    <input type="hidden" id="ancho" value="21600" />
+    <div class="fila" role="group" aria-label="Width">
+      <button id="ancho0" aria-pressed="false">0.35 mm</button
+      ><button id="ancho1" aria-pressed="true">0.6 mm</button
+      ><button id="ancho2" aria-pressed="false">1 mm</button>
+    </div>
+    <div class="fila">
+      <button id="marcador" aria-pressed="false">Highlighter</button
+      ><button id="giro">Rotate 90°</button>
+    </div>
+    <div class="fila"><button id="nuevo" disabled>Finish and pause</button></div>
+    <details id="ajustes" open>
+      <summary>Pen and shapes</summary>
+      <label class="titulo" for="suave">Smoothing <span id="nivel">Off</span></label>
+      <input id="suave" type="range" min="0" max="3" step="1" value="0" />
+      <div class="fila">
+        <button id="formas" aria-pressed="true">Shapes</button
+        ><button id="presion" aria-pressed="false">Pressure · beta</button>
+      </div>
+      <p>
+        Hold the tip still for half a second at the end of a line, arrow, box or circle. Hold the side
+        button to highlight on supported pens.
+      </p>
+    </details>
+    <details open>
+      <summary>Export drawing</summary>
+      <div class="fila">
+        <button id="svg" disabled>Vector SVG</button><button id="png" disabled>Transparent PNG</button>
+      </div>
+    </details>
+    <details>
+      <summary>Text and equations · local preview</summary>
+      <p>
+        Requires Ollama with qwen2.5vl:3b on this PC. Try one line or equation. Review it before
+        inserting.
+      </p>
+      <div class="fila">
+        <button id="texto" disabled>Read text</button
+        ><button id="formula" disabled>Read equation</button>
+      </div>
+      <label class="titulo" for="resultado">Editable result</label>
+      <textarea
+        id="resultado"
+        rows="3"
+        maxlength="3000"
+        placeholder="Text or LaTeX without delimiters"
+      ></textarea>
+      <div class="fila">
+        <button id="insertarTexto" disabled>Insert text</button
+        ><button id="insertarFormula" disabled>Insert equation</button>
+      </div>
+    </details>
+    <p id="accion" role="status"></p>
+    <button id="demo" disabled>Test wave and line</button>
+    <script src="motor.js"></script>
+    <script src="dibujo.js"></script>
+    <script src="panel.js"></script>
+  </body>
+</html>

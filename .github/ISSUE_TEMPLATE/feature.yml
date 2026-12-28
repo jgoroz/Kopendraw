@@ -1,0 +1,18 @@
+name: Feature request
+description: Suggest a change to the writing workflow.
+title: "[Feature] "
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to do?
+      description: Describe the workflow without private documents or identifiers.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How would the change help?
+      description: Include any relevant alternatives or accessibility needs.
+    validations:
+      required: true

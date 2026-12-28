@@ -1,0 +1,4 @@
+menu_item :main :Kopendraw · Start USB :cmd_spawn :quiet:/bin/sh /mnt/onboard/.adds/tintakobo/inicio.sh
+chain_success :dbg_toast :Kopendraw · Check Status and open a basic notebook
+menu_item :main :Kopendraw · Status :cmd_output :1500:/bin/sh /mnt/onboard/.adds/tintakobo/inicio.sh status
+menu_item :main :Kopendraw · Stop :cmd_output :1500:/bin/sh /mnt/onboard/.adds/tintakobo/inicio.sh stop

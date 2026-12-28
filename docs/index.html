@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Draw with a Kobo Elipsa 2E in ONLYOFFICE Desktop Editors on Linux. Get the open-source USB pen bridge and try a sketch in your browser."
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Kopendraw — Handwriting in ONLYOFFICE</title>
+    <link href="site.css" rel="stylesheet" />
+    <script defer src="sketch.js"></script>
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="frame">
+      <a class="brand" href="#main" aria-label="Kopendraw home"
+        ><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="12" fill="currentColor" />
+          <path
+            d="M9 29Q20 5 24 8C30 12 6 27 15 26S27 16 24 23Q21 30 32 23"
+            fill="none"
+            stroke="#fff"
+            stroke-width="2.7"
+            stroke-linecap="round"
+          /></svg
+        >Kopendraw</a
+      >
+      <nav aria-label="Main">
+        <a href="#install">Setup</a
+        ><a href="https://github.com/jgoroz/Kopendraw/blob/main/docs/guide.md">Guide</a
+        ><a href="https://github.com/jgoroz/Kopendraw">GitHub ↗</a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="frame hero">
+        <section>
+          <div class="eyebrow">
+            <span class="dot"></span>Open source &nbsp; / &nbsp; Linux &nbsp; / &nbsp; v2.1.0
+          </div>
+          <h1>Write on Kobo.<br /><em>Draw in DOCX.</em></h1>
+          <p>
+            Connect your Kobo Elipsa 2E over USB. Your pen strokes appear in ONLYOFFICE as you write,
+            ready to move or resize.
+          </p>
+          <div class="actions">
+            <a class="button" href="https://github.com/jgoroz/Kopendraw/releases/latest"
+              >Get Kopendraw <span aria-hidden="true">↓</span></a
+            >
+            <a class="under" href="#install">Read the setup guide</a>
+          </div>
+        </section>
+        <figure>
+          <div class="paper">
+            <div class="tools" role="group" aria-label="Sketch tools">
+              <button
+                type="button"
+                data-ink="blue"
+                aria-pressed="true"
+                aria-label="Blue pen"
+                title="Blue pen"
+              >
+                <span></span>
+              </button>
+              <button
+                type="button"
+                data-ink="green"
+                aria-pressed="false"
+                aria-label="Green pen"
+                title="Green pen"
+              >
+                <span></span>
+              </button>
+              <button
+                type="button"
+                data-ink="yellow"
+                aria-pressed="false"
+                aria-label="Highlighter"
+                title="Highlighter"
+              >
+                <span></span>
+              </button>
+              <button type="button" id="undo" disabled>Undo</button>
+              <button type="button" id="clear">Clear</button>
+              <button type="button" id="reset">Reset</button>
+            </div>
+            <svg
+              id="sketch"
+              viewBox="0 0 560 365"
+              role="img"
+              aria-label="A sample sine wave on dotted paper. Draw over it with a pointer or finger."
+            >
+              <g id="sample" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <g stroke="#72847f" stroke-width="2.2">
+                  <path
+                    d="M57 202 Q247 198 510 201 M499 194 L511 201 499 208 M93 309 Q91 167 94 58 L87 71 M94 58 L101 71"
+                  />
+                  <path d="M185 196v10 m91 -10v10 m91 -10v10 m91 -10v10" />
+                </g>
+                <path
+                  d="M93 201 C126 146 146 91 185 92 S246 154 276 201 S330 310 367 310 S433 253 458 201 L488 147"
+                  stroke="#10447a"
+                  stroke-width="4.3"
+                />
+                <path d="M309 95Q369 90 444 92" stroke="#fcdc4b" stroke-width="26" opacity=".58" />
+                <g stroke="#006f55" stroke-width="3">
+                  <path d="M296 100Q237 135 205 94 M211 108L204 93L221 95" />
+                  <path
+                    d="M321 76Q316 97 324 91L337 75Q330 110 321 111Q310 111 320 99L332 93 M349 83L365 82 M348 91L363 90 M393 76C378 73 389 86 390 88Q393 96 381 92 M399 92L405 78 M407 69l.4 -1 M412 92L418 77L415 89Q434 65 427 85Q423 97 432 90 M439 76L453 93 M454 76L439 94"
+                  />
+                </g>
+                <g stroke="#10447a" stroke-width="2.4">
+                  <path
+                    d="M518 193l10 15m3 -15l-14 16 M75 40q-3 19 10 0q-5 24 -13 21 M266 221h20m-14 0l-4 14m13 -14q-4 19 3 12"
+                  />
+                </g>
+              </g>
+              <g id="marks" fill="none" stroke-linejoin="round" stroke-linecap="round"></g>
+            </svg>
+          </div>
+          <figcaption>
+            <strong>Try drawing here</strong><span>Browser demo · Stays on this page</span>
+          </figcaption>
+          <noscript>Enable JavaScript to try the pen.</noscript>
+        </figure>
+      </div>
+      <section class="frame features" aria-label="Features">
+        <article>
+          <span>01</span>
+          <h2>Fit the ink</h2>
+          <p>
+            Auto crop follows the strokes as you add and erase them. Full page maps the whole tablet to
+            the sheet.
+          </p>
+        </article>
+        <article>
+          <span>02</span>
+          <h2>Mark it up</h2>
+          <p>
+            Switch colors between strokes, highlight a detail or hold the tip still to straighten a
+            line.
+          </p>
+        </article>
+        <article>
+          <span>03</span>
+          <h2>Keep the vectors</h2>
+          <p>
+            Finish one drawing and start the next in the same document. Export SVG or transparent PNG
+            along the way.
+          </p>
+        </article>
+      </section>
+      <section id="install">
+        <div class="frame setup">
+          <div>
+            <div class="eyebrow">Getting started</div>
+            <h2>Try a blank page.</h2>
+            <p>
+              Start on the computer with the built-in wave test. You can try it before changing anything
+              on the reader.
+            </p>
+            <a class="under" href="https://github.com/jgoroz/Kopendraw/blob/main/docs/guide.md"
+              >Full guide and removal steps ↗</a
+            >
+          </div>
+          <ol>
+            <li>
+              <h3>Check your setup</h3>
+              <p>
+                The reference setup uses Fedora, Python 3.10+, NetworkManager and native ONLYOFFICE
+                Desktop Editors 10. Download the release ZIP and verify its checksum.
+              </p>
+            </li>
+            <li>
+              <h3>Test the panel</h3>
+              <p>
+                Open the editor once and close it. In the extracted folder run
+                <code>python3 tinta.py plugin</code>. Reopen a blank DOCX and choose Plugins → Kopendraw
+                → Test wave and line.
+              </p>
+            </li>
+            <li>
+              <h3>Pair your Elipsa 2E</h3>
+              <p>
+                Back up your notebooks first. The reader needs NickelMenu, an unofficial extension with
+                system privileges. Use a trusted USB cable and computer.
+                <a href="https://github.com/jgoroz/Kopendraw/blob/main/docs/guide.md#first-installation"
+                  >Follow the pairing steps</a
+                >
+                before drawing.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+    </main>
+    <footer class="frame">
+      <p>Independent project. Unaffiliated with Kobo and ONLYOFFICE.</p>
+      <nav aria-label="Project">
+        <a href="https://github.com/jgoroz/Kopendraw/blob/main/SECURITY.md">Security</a
+        ><a href="https://github.com/jgoroz/Kopendraw/blob/main/CONTRIBUTING.md">Contribute</a
+        ><a href="https://github.com/jgoroz/Kopendraw/blob/main/LICENSE">MIT license</a>
+      </nav>
+    </footer>
+  </body>
+</html>
