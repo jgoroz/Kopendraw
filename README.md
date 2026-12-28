@@ -2,6 +2,8 @@
 
 **Write on a Kobo Elipsa 2E and watch the ink appear in an ONLYOFFICE document.** A USB cable connects your pen to a DOCX on Linux. Kopendraw adds vector shapes as you write, so you can move and resize the finished drawing.
 
+> **Vibe-coded with ChatGPT and OpenAI Codex.** [@jgoroz](https://github.com/jgoroz) designed the workflow and tested prototypes on a real Kobo. The AI assistants wrote and revised much of the code based on that feedback. [Who did what](NOTICE.md#contributors)
+
 [Project page](https://jgoroz.github.io/Kopendraw/) · [Download](https://github.com/jgoroz/Kopendraw/releases/latest) · [User guide](docs/guide.md) · [Build from source](docs/development.md) · [What's new](CHANGELOG.md)
 
 ## Try it without a reader

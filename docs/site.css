@@ -126,6 +126,15 @@ p {
   flex-wrap: wrap;
   margin-top: 32px;
 }
+.hero .credits {
+  margin-top: 18px;
+  max-width: none;
+  font-size: 0.9rem;
+}
+.credits a {
+  color: var(--green);
+  white-space: nowrap;
+}
 .button,
 .under {
   font-size: 0.96rem;

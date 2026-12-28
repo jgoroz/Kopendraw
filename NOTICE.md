@@ -1,8 +1,21 @@
 # Credits and third-party software
 
+## Contributors
+
+Kopendraw was vibe-coded through conversations, working prototypes and feedback from a real reader.
+
+- **[@jgoroz](https://github.com/jgoroz)** created the project, chose the features and tested the writing workflow on a physical Kobo Elipsa 2E with ONLYOFFICE on Fedora.
+- **ChatGPT and [OpenAI Codex](https://github.com/codex)** contributed as AI assistants. They generated and revised much of the reader software, Linux receiver and ONLYOFFICE plugin, helped debug the pen input, and wrote tests, documentation and the project website.
+
+The [release notes](CHANGELOG.md) distinguish tests with simulated pen input from hands-on use. The project is independently maintained by @jgoroz.
+
+## Project history
+
 Kopendraw continues the TintaKobo project. The following original notice is retained under the [MIT license](LICENSE).
 
 Copyright (c) 2026 TintaKobo contributors
+
+## Third-party software
 
 The project uses the following software through documented interfaces or separate installations. The MIT license for Kopendraw does not relicense these projects.
 
